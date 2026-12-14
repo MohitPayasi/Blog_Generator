@@ -1,0 +1,14 @@
+langchain
+fastapi
+langchain
+langgraph
+langchain_core
+langchain_community
+langchain_groq
+pydantic
+pandas
+numpy
+matplotlib
+uvicorn
+watchdog
+langgraph-cli[inmem]
