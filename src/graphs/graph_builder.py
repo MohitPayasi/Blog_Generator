@@ -3,6 +3,7 @@ from src.llm.groq import groq_llm
 
 from src.state.state import BlogState
 
+from src.node.blog_node import BlogNode
 class graph:
     def __init__(self,llm):
         self.llm=llm
@@ -12,9 +13,10 @@ class graph:
         """
         Build a graph to generate blogs based on topic    
         """
+        self.blog_node_obj= BlogNode(self.llm)
         ##Nodes
-        self.graph.add_node('title_creation','')
-        self.graph.add_node('content_generation','')
+        self.graph.add_node('title_creation', self.blog_node_obj.title_creation)
+        self.graph.add_node('content_generation', self.blog_node_obj.content_generation)
 
         ## Edges
 
@@ -24,9 +26,7 @@ class graph:
 
         return self.graph
 
-
-
-
-
-
-      
+    def setup_graph(self,usecase):
+        if usecase=='topic':
+            return self.build_topic_graph().compile()
+        raise ValueError(f"Unsupported usecase: {usecase}")
