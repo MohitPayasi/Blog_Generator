@@ -38,7 +38,9 @@ async def create_blogs(payload: BlogRequest):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    port = int(os.getenv("PORT", "8000"))
+    host = os.getenv("HOST", "0.0.0.0" if os.getenv("RENDER") or os.getenv("PORT") else "127.0.0.1")
+    uvicorn.run(app, host=host, port=port)
 
 
 
