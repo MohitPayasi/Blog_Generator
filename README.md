@@ -80,4 +80,14 @@ langgraph dev
 - **Local API Docs**: http://127.0.0.1:2024/docs
 - **LangGraph Studio UI (Localhost)**: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
 
+### Option C: Local Docker Deployment
+
+```powershell
+docker build -t blog-generator .
+docker run -d --name blog-generator -p 8000:8000 --env-file .env blog-generator
+```
+
+- **Localhost API**: http://127.0.0.1:8000
+- **API Docs (Swagger UI)**: http://127.0.0.1:8000/docs
+
 > Note: In Chromium/Edge, allow **Local network access** for `https://smith.langchain.com` if prompted, or run `langgraph dev --tunnel` when connecting from browsers that block localhost access.

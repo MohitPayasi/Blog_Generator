@@ -35,8 +35,10 @@ class graph:
 
 #Below code is for the langsmith langgraph studio
 
-llm = groq_llm().get_llm()
-blog_graph = graph(llm).build_topic_graph().compile()
+def get_blog_graph():
+    """Create and compile the blog generator graph lazily for LangGraph Studio."""
+    llm = groq_llm().get_llm()
+    return graph(llm).build_topic_graph().compile()
 
 
 

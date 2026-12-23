@@ -30,11 +30,14 @@ async def create_blogs(payload: BlogRequest):
     if not topic:
         raise HTTPException(status_code=400, detail="topic is required")
 
-    llm = groq_llm().get_llm()
-    graph_builder = graph(llm)
-    compiled_graph = graph_builder.setup_graph(usecase='topic')
-    state = compiled_graph.invoke({'topic': topic})
-    return {'Data': state}
+    try:
+        llm = groq_llm().get_llm()
+        graph_builder = graph(llm)
+        compiled_graph = graph_builder.setup_graph(usecase='topic')
+        state = compiled_graph.invoke({'topic': topic})
+        return {'Data': state}
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 if __name__ == "__main__":

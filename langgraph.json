@@ -3,7 +3,7 @@
         "."
     ],
     "graphs": {
-        "blog_generator_agent": "./src/graphs/graph_builder.py:blog_graph"
+        "blog_generator_agent": "./src/graphs/graph_builder.py:get_blog_graph"
     },
     "env": "./.env"
 }
