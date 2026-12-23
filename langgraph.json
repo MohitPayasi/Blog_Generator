@@ -5,5 +5,5 @@
     "graphs": {
         "blog_generator_agent": "./src/graphs/graph_builder.py:blog_graph"
     },
-    "env": "../.env"
+    "env": "./.env"
 }
