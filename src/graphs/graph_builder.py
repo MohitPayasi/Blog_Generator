@@ -5,9 +5,9 @@ from src.state.state import BlogState
 
 from src.node.blog_node import BlogNode
 class graph:
-    def __init__(self,llm):
-        self.llm=llm
-        self.graph= StateGraph(BlogState)
+    def __init__(self, llm=None):
+        self.llm = llm if llm is not None else groq_llm().get_llm()
+        self.graph = StateGraph(BlogState)
 
     def build_topic_graph(self):
         """
@@ -30,3 +30,17 @@ class graph:
         if usecase=='topic':
             return self.build_topic_graph().compile()
         raise ValueError(f"Unsupported usecase: {usecase}")
+
+
+
+#Below code is for the langsmith langgraph studio
+
+llm = groq_llm().get_llm()
+blog_graph = graph(llm).build_topic_graph().compile()
+
+
+
+
+
+
+
